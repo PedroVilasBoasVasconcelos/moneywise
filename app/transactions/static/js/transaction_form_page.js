@@ -1,5 +1,22 @@
 function setTransactionType(type) {
   document.getElementById("transaction_type").value = type;
+  updateCategoryOptions(type);
+}
+
+function updateCategoryOptions(type) {
+  const categorySelect = document.getElementById("category");
+  if (!categorySelect) return;
+
+  Array.from(categorySelect.options).forEach((option) => {
+    if (!option.dataset.categoryType) return;
+    option.hidden = Boolean(type && option.dataset.categoryType !== type);
+    option.disabled = option.hidden;
+  });
+
+  const selectedOption = categorySelect.selectedOptions[0];
+  if (selectedOption?.dataset.categoryType && selectedOption.hidden) {
+    categorySelect.value = "";
+  }
 }
 
 function changeButtonColor(button) {
@@ -9,16 +26,18 @@ function changeButtonColor(button) {
       btn.classList.remove("active");
       btn.style.backgroundColor = "";
       btn.style.color = btn.classList.contains("income-btn")
-        ? "#92CA7E"
-        : "#CA7E7E";
+        ? "#53D6A0"
+        : "#FF7B88";
     });
 
   if (button) {
     button.classList.add("active");
     button.style.backgroundColor = button.classList.contains("income-btn")
-      ? "#92CA7E"
-      : "#CA7E7E";
-    button.style.color = "#18181B";
+      ? "#1A3C35"
+      : "#3A2535";
+    button.style.color = button.classList.contains("income-btn")
+      ? "#53D6A0"
+      : "#FF7B88";
   }
 }
 
@@ -26,9 +45,19 @@ function toggleNumberOfPayments() {
   const checkbox = document.getElementById("checkbox");
   const container = document.getElementById("number-of-payments-container");
   const input = document.getElementById("number_of_payments");
+  const automaticRepeat = document.getElementById("repeat_automatically");
 
   if (!checkbox || !container || !input) {
     return;
+  }
+
+  if (checkbox.checked && automaticRepeat) {
+    automaticRepeat.checked = false;
+    toggleAutomaticRepeat();
+  }
+
+  if (automaticRepeat) {
+    automaticRepeat.disabled = checkbox.checked;
   }
 
   if (checkbox.checked) {
@@ -38,6 +67,37 @@ function toggleNumberOfPayments() {
     container.style.display = "none";
     input.removeAttribute("required");
   }
+}
+
+function toggleAutomaticRepeat() {
+  const checkbox = document.getElementById("repeat_automatically");
+  const options = document.getElementById("auto-repeat-options");
+  const frequency = document.getElementById("repeat_frequency");
+  const installmentCheckbox = document.getElementById("checkbox");
+  const installmentContainer = document.getElementById(
+    "number-of-payments-container"
+  );
+  const installmentCount = document.getElementById("number_of_payments");
+
+  if (!checkbox || !options || !frequency) {
+    return;
+  }
+
+  if (checkbox.checked && installmentCheckbox) {
+    installmentCheckbox.checked = false;
+    installmentCheckbox.disabled = true;
+    if (installmentContainer) {
+      installmentContainer.style.display = "none";
+    }
+    if (installmentCount) {
+      installmentCount.removeAttribute("required");
+    }
+  } else if (installmentCheckbox) {
+    installmentCheckbox.disabled = false;
+  }
+
+  options.style.display = checkbox.checked ? "grid" : "none";
+  frequency.required = checkbox.checked;
 }
 
 function setupNumberStepper(input) {
@@ -92,6 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const transactionType = document
     .getElementById("transaction_type")
     .value.trim();
+  updateCategoryOptions(transactionType);
 
   if (transactionType === "income") {
     changeButtonColor(document.getElementById("income-btn"));
@@ -104,6 +165,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const recurringCheckbox = document.getElementById("checkbox");
   if (recurringCheckbox) {
     recurringCheckbox.addEventListener("change", toggleNumberOfPayments);
+  }
+
+  const automaticRepeatCheckbox = document.getElementById(
+    "repeat_automatically"
+  );
+  if (automaticRepeatCheckbox) {
+    automaticRepeatCheckbox.addEventListener("change", toggleAutomaticRepeat);
+    toggleAutomaticRepeat();
   }
 
   setupNumberStepper(document.getElementById("number_of_payments"));

@@ -1,0 +1,470 @@
+.planning-page {
+  min-height: 100vh;
+  padding: 28px 16px 56px;
+}
+
+.planning-shell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.planning-header,
+.planning-section-heading,
+.goal-card-heading,
+.budget-card-heading,
+.budget-totals,
+.budget-actions,
+.goal-amounts,
+.recurring-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.planning-header {
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.planning-header h1,
+.planning-section h2,
+.budget-card h3,
+.goal-card h3,
+.recurring-row h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.planning-header h1 {
+  margin-top: 6px;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.04em;
+}
+
+.planning-header p,
+.planning-section-heading p,
+.goal-card-heading p,
+.recurring-row p {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+
+.planning-eyebrow,
+.planning-kicker {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.planning-back-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.planning-section {
+  margin-top: 20px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.planning-section-heading {
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.planning-section-heading h2 {
+  margin-top: 4px;
+  font-size: clamp(21px, 3vw, 28px);
+  letter-spacing: -0.03em;
+}
+
+.planning-section-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 19px;
+}
+
+.planning-flash {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.planning-flash.flash-success {
+  color: var(--success);
+}
+
+.planning-flash.flash-error {
+  color: var(--danger);
+}
+
+.budget-grid,
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.budget-card,
+.goal-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+}
+
+.budget-card-heading {
+  justify-content: flex-start;
+}
+
+.budget-card h3,
+.goal-card h3,
+.recurring-row h3 {
+  font-size: 15px;
+}
+
+.budget-color-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--category-color);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--category-color), transparent 55%);
+}
+
+.budget-state {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.budget-warning .budget-state,
+.budget-exceeded .budget-state {
+  color: var(--danger);
+}
+
+.budget-totals,
+.goal-amounts {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.budget-totals strong,
+.goal-amounts strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.budget-progress,
+.goal-progress {
+  height: 8px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.budget-progress span,
+.goal-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--success);
+  transition: width 240ms ease;
+}
+
+.budget-warning .budget-progress span {
+  background: #f2b84b;
+}
+
+.budget-exceeded .budget-progress span {
+  background: #ff7b88;
+}
+
+.budget-actions {
+  margin-top: 14px;
+}
+
+.budget-actions form:first-child {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.budget-actions input,
+.goal-create-form input,
+.goal-contribution-form input,
+.goal-contribution-form select {
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.budget-actions input {
+  flex: 1;
+  width: 100px;
+}
+
+.planning-button,
+.icon-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid var(--brand);
+  border-radius: 10px;
+  background: var(--brand);
+  color: #171a28;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.planning-button.secondary {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.icon-button {
+  width: 40px;
+  padding: 0;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.goal-create-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface-soft);
+}
+
+.goal-create-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.goal-create-form input {
+  width: 100%;
+}
+
+.goal-card-heading {
+  align-items: flex-start;
+}
+
+.goal-card-heading p {
+  font-size: 12px;
+}
+
+.goal-amounts {
+  justify-content: flex-start;
+  gap: 7px;
+}
+
+.goal-progress span {
+  background: var(--brand);
+}
+
+.goal-progress-label {
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.goal-contribution-form {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1fr;
+  gap: 8px;
+}
+
+.goal-contribution-form input,
+.goal-contribution-form select {
+  width: 100%;
+}
+
+.goal-contribution-form input[name="note"] {
+  grid-column: span 2;
+}
+
+.goal-history {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.goal-history summary {
+  padding-top: 12px;
+  cursor: pointer;
+}
+
+.goal-history ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goal-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goal-history .positive,
+.recurring-row .income {
+  color: var(--success);
+}
+
+.goal-history .negative,
+.recurring-row .expense {
+  color: var(--danger);
+}
+
+.recurring-list {
+  display: grid;
+  gap: 10px;
+}
+
+.recurring-row {
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.recurring-row > div {
+  flex: 1 1 220px;
+}
+
+.recurring-row p {
+  font-size: 12px;
+}
+
+.recurring-status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.recurring-status.active {
+  background: rgba(83, 214, 160, 0.12);
+  color: var(--success);
+}
+
+.planning-empty-state {
+  margin: 0;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .planning-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .goal-create-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .budget-grid,
+  .goal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-actions form:first-child {
+    flex-wrap: wrap;
+  }
+
+  .budget-actions input {
+    flex-basis: 100%;
+  }
+
+  .goal-create-form {
+    grid-template-columns: 1fr;
+  }
+
+  .goal-contribution-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .goal-contribution-form input[name="note"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .budget-progress span,
+  .goal-progress span {
+    transition: none;
+  }
+}

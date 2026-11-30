@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciar categorias | MoneyWise</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('home.static', filename='css/app-theme.css') }}"
+    />
+    <script src="{{ url_for('home.static', filename='js/theme.js') }}"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="categories-page">
+    <main class="categories-shell">
+      <header class="categories-header">
+        <div>
+          <span class="categories-eyebrow">Organização financeira</span>
+          <h1>Suas categorias</h1>
+          <p>Personalize as categorias usadas nas suas receitas e despesas.</p>
+        </div>
+        <a class="categories-back-link" href="{{ url_for('transactions.transactions_page') }}">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Voltar às transações
+        </a>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      {% if category in ['success', 'error'] %}
+      <div class="categories-flash flash-{{ category }}" role="status">{{ message }}</div>
+      {% endif %}
+      {% endfor %}
+      {% endwith %}
+
+      <section class="category-create-card" aria-labelledby="create-category-title">
+        <div>
+          <h2 id="create-category-title">Criar categoria</h2>
+          <p>As categorias são privadas e pertencem apenas à sua conta.</p>
+        </div>
+        <form method="POST" class="category-create-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="category-name-field">
+            <label for="category-name">Nome</label>
+            <input
+              id="category-name"
+              name="name"
+              type="text"
+              maxlength="40"
+              placeholder="Ex.: Pets, Viagem, Freelance"
+              value="{{ new_name }}"
+              required
+            />
+          </div>
+          <div class="category-type-field">
+            <label for="category-type">Tipo</label>
+            <select id="category-type" name="category_type" required>
+              <option value="expense" {% if selected_type != 'income' %}selected{% endif %}>Despesa</option>
+              <option value="income" {% if selected_type == 'income' %}selected{% endif %}>Receita</option>
+            </select>
+          </div>
+          <button type="submit" class="category-create-button">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Criar categoria
+          </button>
+        </form>
+      </section>
+
+      <div class="category-groups">
+        <section class="category-group" aria-labelledby="expense-categories-title">
+          <h2 id="expense-categories-title">
+            <i class="bi bi-arrow-down-left" aria-hidden="true"></i>
+            Despesas
+            <span>{{ expense_categories|length }}</span>
+          </h2>
+          <div class="category-list">
+            {% for category in expense_categories %}
+            <div class="category-row" style="--category-color: {{ category.color }}">
+              <span class="category-color-dot" aria-hidden="true"></span>
+              <span class="category-name">{{ category.name }}</span>
+              {% if category.is_default %}
+              <span class="category-default-tag">Padrão</span>
+              {% else %}
+              <form method="POST" action="{{ url_for('transactions.category_delete', category_id=category.id) }}"
+                onsubmit="return confirm('Remover esta categoria?')">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="category-delete-button" aria-label="Remover {{ category.name }}">
+                  <i class="bi bi-trash3" aria-hidden="true"></i>
+                </button>
+              </form>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="category-group" aria-labelledby="income-categories-title">
+          <h2 id="income-categories-title">
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            Receitas
+            <span>{{ income_categories|length }}</span>
+          </h2>
+          <div class="category-list">
+            {% for category in income_categories %}
+            <div class="category-row" style="--category-color: {{ category.color }}">
+              <span class="category-color-dot" aria-hidden="true"></span>
+              <span class="category-name">{{ category.name }}</span>
+              {% if category.is_default %}
+              <span class="category-default-tag">Padrão</span>
+              {% else %}
+              <form method="POST" action="{{ url_for('transactions.category_delete', category_id=category.id) }}"
+                onsubmit="return confirm('Remover esta categoria?')">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="category-delete-button" aria-label="Remover {{ category.name }}">
+                  <i class="bi bi-trash3" aria-hidden="true"></i>
+                </button>
+              </form>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

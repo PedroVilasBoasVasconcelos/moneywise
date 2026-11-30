@@ -66,6 +66,7 @@ class Config:
     JWT_ACCESS_COOKIE_PATH = _env("JWT_ACCESS_COOKIE_PATH")
     JWT_REFRESH_COOKIE_PATH = _env("JWT_REFRESH_COOKIE_PATH")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=_env_int("JWT_ACCESS_TOKEN_MINUTES"))
+    MAX_CONTENT_LENGTH = 5 * 1024 * 1024 + 128 * 1024
 
 
 class DevelopmentConfig(Config):

@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from flask import Blueprint, flash, jsonify, make_response, redirect
+from flask import Blueprint, flash, jsonify, make_response, redirect, send_file
 from flask import render_template, request, url_for
 from flask_jwt_extended import (
     create_access_token,
@@ -21,6 +21,7 @@ from app.users_authentication.forms import (
     UserSigninForm,
     UserSignupForm,
 )
+from app.users_authentication.services.avatar_service import AvatarService
 from app.users_authentication.services.password_reset_service import (
     PasswordResetService,
 )
@@ -38,7 +39,9 @@ users = Blueprint(
 
 @users.route("/signin", methods=["GET", "POST"])
 def signin_page():
-    authenticated_redirect = _redirect_if_authenticated()
+    authenticated_redirect = (
+        _redirect_if_authenticated() if request.method == "GET" else None
+    )
     if authenticated_redirect:
         return authenticated_redirect
 
@@ -134,6 +137,38 @@ def token_expires():
 def profile_page():
     user = UserService.get_user(get_jwt_identity())
     return render_template("profile.html", user=user, form=UserDeleteForm())
+
+
+@users.route("/profile/avatar", methods=["POST"])
+@jwt_page_required
+def upload_profile_avatar():
+    try:
+        user = UserService.get_user(get_jwt_identity())
+        AvatarService.update(user, request.files.get("avatar"))
+        flash("Foto de perfil atualizada.", category="success")
+    except AppError as exc:
+        flash(exc.message, category="error")
+    return redirect(url_for("users.profile_page"))
+
+
+@users.route("/profile/avatar/remove", methods=["POST"])
+@jwt_page_required
+def remove_profile_avatar():
+    try:
+        user = UserService.get_user(get_jwt_identity())
+        AvatarService.remove(user)
+        flash("Foto de perfil removida.", category="success")
+    except AppError as exc:
+        flash(exc.message, category="error")
+    return redirect(url_for("users.profile_page"))
+
+
+@users.route("/profile/avatar/image")
+@jwt_page_required
+def profile_avatar_image():
+    user = UserService.get_user(get_jwt_identity())
+    image_path = AvatarService.get_managed_file_path(user.avatar)
+    return send_file(image_path, mimetype="image/png", max_age=0)
 
 
 @users.route("/profile/update", methods=["POST"])

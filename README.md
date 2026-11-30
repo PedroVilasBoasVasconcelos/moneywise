@@ -21,6 +21,12 @@ O projeto também demonstra uma esteira DevOps completa com Docker, Docker Compo
 
 - Cadastro, login e autenticação de usuários com JWT.
 - Registro, edição, listagem e remoção de transações financeiras.
+- Categorias de receita e despesa personalizadas por usuário, com opções padrão.
+- Orçamentos mensais por categoria, com avisos em 80% e limite atingido em 100%.
+- Metas financeiras com histórico de aportes e retiradas.
+- Transações recorrentes semanais, mensais ou anuais, geradas ao abrir
+  Transações, Planejamento ou Estatísticas.
+- Foto de perfil opcional, validada e redimensionada durante o envio.
 - Separação de dados por usuário autenticado.
 - Dashboard com receitas, despesas, saldo e estatísticas financeiras.
 - Recuperação de senha e envio de mensagens de contato.
@@ -30,7 +36,7 @@ O projeto também demonstra uma esteira DevOps completa com Docker, Docker Compo
 
 | Área                 | Tecnologias                                      |
 | -------------------- | ------------------------------------------------ |
-| Backend              | Python, Flask, Flask-SQLAlchemy, Flask-Migrate   |
+| Backend              | Python, Flask, Flask-SQLAlchemy, Flask-Migrate, Pillow |
 | Banco de dados       | PostgreSQL                                       |
 | Autenticação         | Flask-JWT-Extended, Flask-Bcrypt                 |
 | Formulários e e-mail | Flask-WTF, Flask-Mail                            |

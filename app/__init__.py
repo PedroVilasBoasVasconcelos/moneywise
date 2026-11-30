@@ -31,17 +31,20 @@ def register_extensions(app: Flask) -> None:
 
 
 def register_models() -> None:
+    from app.planning import models as planning_models  # noqa: F401
     from app.transactions import models as transaction_models  # noqa: F401
     from app.users_authentication import models as user_models  # noqa: F401
 
 
 def register_blueprints(app: Flask) -> None:
     from app.home.routes import home
+    from app.planning.routes import planning
     from app.statistics.routes import statistics
     from app.transactions.routes import transactions
     from app.users_authentication.routes import users
 
     app.register_blueprint(home)
+    app.register_blueprint(planning)
     app.register_blueprint(transactions)
     app.register_blueprint(users)
     app.register_blueprint(statistics)

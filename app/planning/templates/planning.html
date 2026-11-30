@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planejamento financeiro | MoneyWise</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('planning.static', filename='css/planning.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('home.static', filename='css/app-theme.css') }}"
+    />
+    <script src="{{ url_for('home.static', filename='js/theme.js') }}"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="planning-page">
+    <main class="planning-shell">
+      <header class="planning-header">
+        <div>
+          <span class="planning-eyebrow">SEU PRÓXIMO PASSO</span>
+          <h1>Planejamento financeiro</h1>
+          <p>Defina limites, acompanhe metas e automatize seus lancamentos.</p>
+        </div>
+        <a class="planning-back-link" href="{{ url_for('transactions.transactions_page') }}">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Voltar às transações
+        </a>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      {% if category in ['success', 'error'] %}
+      <div class="planning-flash flash-{{ category }}" role="status">{{ message }}</div>
+      {% endif %}
+      {% endfor %}
+      {% endwith %}
+
+      <section class="planning-section" aria-labelledby="budgets-title">
+        <div class="planning-section-heading">
+          <div>
+            <span class="planning-kicker">CONTROLE DO MÊS</span>
+            <h2 id="budgets-title">Orçamentos por categoria</h2>
+            <p>Limites de {{ month_label }}. O aviso aparece em {{ warning_percent }}% e o alerta em 100%.</p>
+          </div>
+          <span class="planning-section-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+        </div>
+
+        <div class="budget-grid">
+          {% for item in budgets %}
+          <article class="budget-card budget-{{ item.status }}">
+            <div class="budget-card-heading">
+              <span class="budget-color-dot" style="--category-color: {{ item.category.color }}"></span>
+              <h3>{{ item.category.name }}</h3>
+              {% if item.status == 'exceeded' %}
+              <span class="budget-state">Limite atingido</span>
+              {% elif item.status == 'warning' %}
+              <span class="budget-state">Perto do limite</span>
+              {% endif %}
+            </div>
+            <div class="budget-totals">
+              <span>Gasto: <strong>R$ {{ '%.2f'|format(item.spent) }}</strong></span>
+              {% if item.limit %}
+              <span>Limite: <strong>R$ {{ '%.2f'|format(item.limit) }}</strong></span>
+              {% else %}
+              <span>Sem limite definido</span>
+              {% endif %}
+            </div>
+            {% if item.limit %}
+            <div
+              class="budget-progress"
+              role="progressbar"
+              aria-label="Uso do orçamento de {{ item.category.name }}"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="{{ item.progress|round|int }}"
+            >
+              <span style="width: {{ item.progress }}%"></span>
+            </div>
+            {% endif %}
+            <div class="budget-actions">
+              <form method="POST" action="{{ url_for('planning.save_budget', category_id=item.category.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <label class="sr-only" for="budget-{{ item.category.id }}">Limite mensal para {{ item.category.name }}</label>
+                <input
+                  id="budget-{{ item.category.id }}"
+                  name="monthly_limit"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Limite mensal"
+                  value="{{ '%.2f'|format(item.limit) if item.limit else '' }}"
+                  required
+                />
+                <button type="submit" class="planning-button">
+                  {{ 'Atualizar' if item.budget else 'Definir limite' }}
+                </button>
+              </form>
+              {% if item.budget %}
+              <form method="POST" action="{{ url_for('planning.delete_budget', budget_id=item.budget.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="icon-button" aria-label="Remover orçamento de {{ item.category.name }}">
+                  <i class="bi bi-trash3" aria-hidden="true"></i>
+                </button>
+              </form>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="planning-section" aria-labelledby="goals-title">
+        <div class="planning-section-heading">
+          <div>
+            <span class="planning-kicker">OBJETIVOS</span>
+            <h2 id="goals-title">Metas financeiras</h2>
+            <p>Registre cada aporte ou retirada para acompanhar o progresso.</p>
+          </div>
+          <span class="planning-section-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+        </div>
+
+        <form class="goal-create-form" method="POST" action="{{ url_for('planning.create_goal') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div>
+            <label for="goal-title">Nome da meta</label>
+            <input id="goal-title" name="title" type="text" maxlength="120" placeholder="Ex.: Reserva de emergência" required />
+          </div>
+          <div>
+            <label for="goal-target">Valor alvo</label>
+            <input id="goal-target" name="target_amount" type="text" inputmode="decimal" placeholder="Ex.: 10000,00" required />
+          </div>
+          <div>
+            <label for="goal-deadline">Prazo (opcional)</label>
+            <input id="goal-deadline" name="deadline" type="date" />
+          </div>
+          <button type="submit" class="planning-button">Criar meta</button>
+        </form>
+
+        {% if goals %}
+        <div class="goal-grid">
+          {% for item in goals %}
+          <article class="goal-card">
+            <header class="goal-card-heading">
+              <div>
+                <h3>{{ item.goal.title }}</h3>
+                <p>
+                  {{ 'Concluída' if item.complete else 'Prazo: ' ~ item.goal.deadline if item.goal.deadline else 'Sem prazo definido' }}
+                </p>
+              </div>
+              <form method="POST" action="{{ url_for('planning.delete_goal', goal_id=item.goal.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="icon-button" aria-label="Remover meta {{ item.goal.title }}">
+                  <i class="bi bi-trash3" aria-hidden="true"></i>
+                </button>
+              </form>
+            </header>
+            <div class="goal-amounts">
+              <strong>R$ {{ '%.2f'|format(item.current_amount) }}</strong>
+              <span>de R$ {{ '%.2f'|format(item.goal.target_amount) }}</span>
+            </div>
+            <div
+              class="goal-progress"
+              role="progressbar"
+              aria-label="Progresso da meta {{ item.goal.title }}"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="{{ item.progress|round|int }}"
+            >
+              <span style="width: {{ item.progress }}%"></span>
+            </div>
+            <p class="goal-progress-label">{{ item.percent|round|int }}% concluído</p>
+
+            <form class="goal-contribution-form" method="POST" action="{{ url_for('planning.add_goal_contribution', goal_id=item.goal.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <label class="sr-only" for="contribution-amount-{{ item.goal.id }}">Valor</label>
+              <input id="contribution-amount-{{ item.goal.id }}" name="amount" type="text" inputmode="decimal" placeholder="Valor" required />
+              <select name="contribution_type" aria-label="Tipo de movimentação">
+                <option value="deposit">Aporte</option>
+                <option value="withdrawal">Retirada</option>
+              </select>
+              <input name="contribution_date" type="date" value="{{ today }}" aria-label="Data da movimentação" required />
+              <input name="note" type="text" maxlength="255" placeholder="Observação (opcional)" aria-label="Observação opcional" />
+              <button type="submit" class="planning-button">Registrar</button>
+            </form>
+
+            {% if item.contributions %}
+            <details class="goal-history">
+              <summary>Histórico ({{ item.contributions|length }})</summary>
+              <ul>
+                {% for contribution in item.contributions[:5] %}
+                <li>
+                  <span>{{ 'Aporte' if contribution.contribution_type == 'deposit' else 'Retirada' }} · {{ contribution.contribution_date }}</span>
+                  <strong class="{{ 'positive' if contribution.contribution_type == 'deposit' else 'negative' }}">
+                    {{ '+' if contribution.contribution_type == 'deposit' else '−' }}R$ {{ '%.2f'|format(contribution.amount) }}
+                  </strong>
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="planning-empty-state">Crie sua primeira meta para acompanhar aportes e progresso.</p>
+        {% endif %}
+      </section>
+
+      <section class="planning-section" aria-labelledby="recurring-title">
+        <div class="planning-section-heading">
+          <div>
+            <span class="planning-kicker">AUTOMAÇÃO</span>
+            <h2 id="recurring-title">Transações recorrentes</h2>
+            <p>Os lançamentos vencidos são gerados ao abrir a área de transações.</p>
+          </div>
+          <a class="planning-button secondary" href="{{ url_for('transactions.transaction_create_page') }}">Criar recorrência</a>
+        </div>
+
+        {% if recurring_transactions %}
+        <div class="recurring-list">
+          {% for item in recurring_transactions %}
+          <article class="recurring-row">
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>
+                {{ item.category.name }} ·
+                {{ {'weekly': 'Semanal', 'monthly': 'Mensal', 'yearly': 'Anual'}[item.frequency] }} ·
+                Próximo: {{ item.next_occurrence }}
+              </p>
+            </div>
+            <strong class="{{ 'income' if item.transaction_type == 'income' else 'expense' }}">
+              R$ {{ '%.2f'|format(item.amount) }}
+            </strong>
+            <span class="recurring-status {{ 'active' if item.is_active else 'paused' }}">
+              {{ 'Ativa' if item.is_active else 'Pausada' }}
+            </span>
+            <form method="POST" action="{{ url_for('planning.toggle_recurring', recurring_id=item.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="planning-button secondary">
+                {{ 'Pausar' if item.is_active else 'Retomar' }}
+              </button>
+            </form>
+            <form method="POST" action="{{ url_for('planning.delete_recurring', recurring_id=item.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="icon-button" aria-label="Remover recorrência {{ item.title }}">
+                <i class="bi bi-trash3" aria-hidden="true"></i>
+              </button>
+            </form>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="planning-empty-state">Nenhuma recorrência configurada. Crie uma transação e marque “Repetir automaticamente”.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

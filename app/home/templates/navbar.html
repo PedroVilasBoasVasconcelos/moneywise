@@ -2,11 +2,14 @@
   <nav>
     <a href="{{ url_for('home.home_page') }}" class="logo-container">
       <img src="{{ url_for('home.static', filename='images/logo.png') }}" class="logo" alt="Logo" />
+      <span class="brand-name">MoneyWise</span>
     </a>
     <ul class="nav-links">
       <li><a href="{{ url_for('users.signin_page') }}">Entrar</a></li>
       <li><a href="{{ url_for('home.informations_page') }}">Informações</a></li>
       <li><a href="{{ url_for('home.contact_page') }}">Contato</a></li>
+      <li><a class="nav-cta" href="{{ url_for('users.signup_page') }}">Criar conta <span aria-hidden="true">→</span></a></li>
+      <li><button class="theme-toggle" type="button" data-theme-toggle></button></li>
     </ul>
   </nav>
 </header>

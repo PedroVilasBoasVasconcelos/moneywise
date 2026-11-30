@@ -208,6 +208,41 @@ textarea {
   display: flex;
 }
 
+.auto-repeat-section {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.auto-repeat-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+.auto-repeat-toggle input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+#auto-repeat-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin-top: 16px;
+}
+
+#auto-repeat-options p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .transaction-type-buttons {
   display: flex;
   justify-content: space-between;
@@ -354,6 +389,10 @@ textarea {
 
   .is_recurring_content .checkbox_label {
     font-size: clamp(16px, 4vw, 20px);
+  }
+
+  #auto-repeat-options {
+    grid-template-columns: 1fr;
   }
 
   .transaction-type-buttons {

@@ -1,4 +1,7 @@
 from datetime import date
+from io import BytesIO
+
+from PIL import Image
 
 from app.extensions import db
 from app.transactions.models import Transaction
@@ -46,6 +49,66 @@ def test_transactions_page_shows_only_authenticated_user_data(
     assert response.status_code == 200
     assert "Owner Salary" in page
     assert "Other Expense" not in page
+
+
+def test_transactions_page_displays_avatar_next_to_user_name(
+    database,
+    app,
+    authenticated_client,
+    tmp_path,
+):
+    avatar_folder = tmp_path / "avatars"
+    avatar_folder.mkdir()
+    Image.new("RGB", (24, 24), color=(100, 120, 180)).save(
+        avatar_folder / "profile.png",
+        format="PNG",
+    )
+    app.config["AVATAR_UPLOAD_FOLDER"] = str(tmp_path)
+    client, user = authenticated_client(
+        name="Avatar Owner",
+        email="avatar-owner@example.com",
+        avatar="avatars/profile.png",
+    )
+
+    response = client.get("/transactions/")
+    page = response.get_data(as_text=True)
+    image_response = client.get("/profile/avatar/image")
+
+    assert response.status_code == 200
+    assert 'class="user-avatar" src="/profile/avatar/image"' in page
+    assert "Foto de Avatar Owner" in page
+    assert image_response.status_code == 200
+    assert image_response.mimetype == "image/png"
+
+
+def test_transactions_page_displays_authenticated_user_avatar(
+    database,
+    app,
+    authenticated_client,
+    tmp_path,
+):
+    avatar_folder = tmp_path / "avatars"
+    avatar_folder.mkdir()
+    Image.new("RGB", (24, 24), color=(100, 120, 180)).save(
+        avatar_folder / "profile.png",
+        format="PNG",
+    )
+    app.config["AVATAR_UPLOAD_FOLDER"] = str(tmp_path)
+    client, user = authenticated_client(
+        name="Avatar Owner",
+        email="avatar-owner@example.com",
+        avatar="avatars/profile.png",
+    )
+
+    response = client.get("/transactions/")
+    page = response.get_data(as_text=True)
+    image_response = client.get("/profile/avatar/image")
+
+    assert response.status_code == 200
+    assert 'class="user-avatar" src="/profile/avatar/image"' in page
+    assert "Foto de Avatar Owner" in page
+    assert image_response.status_code == 200
+    assert image_response.mimetype == "image/png"
 
 
 def test_create_transaction_persists_and_redirects(database, app, authenticated_client):
@@ -111,7 +174,7 @@ def test_edit_transaction_updates_persisted_values(
         data={
             "title": "Updated Title",
             "amount": "150.50",
-            "category": "Casa",
+            "category": "Moradia",
             "payment_method": "Credito",
             "description": "Updated description",
             "transaction_date": "2026-06-01",
@@ -128,7 +191,7 @@ def test_edit_transaction_updates_persisted_values(
     assert response.headers["Location"].endswith("/transactions/")
     assert updated.title == "Updated Title"
     assert str(updated.amount) == "150.50"
-    assert updated.category == "Casa"
+    assert updated.category == "Moradia"
 
 
 def test_edit_missing_transaction_returns_not_found_json(

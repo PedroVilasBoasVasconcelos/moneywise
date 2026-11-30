@@ -32,6 +32,12 @@ class User(db.Model, UserMixin):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    categories = db.relationship(
+        "Category",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
     def __init__(
         self,

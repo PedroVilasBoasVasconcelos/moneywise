@@ -127,6 +127,9 @@ def test_get_update_and_delete_raise_when_transaction_is_missing(mocker):
 def test_repository_errors_are_reported_as_validation_errors(mocker):
     transaction = SimpleNamespace()
     rollback = mocker.patch("app.transactions.services.db.session.rollback")
+    mocker.patch(
+        "app.transactions.services.CategoryService.validate_for_transaction"
+    )
 
     mocker.patch(
         "app.transactions.services.TransactionRepository.create",

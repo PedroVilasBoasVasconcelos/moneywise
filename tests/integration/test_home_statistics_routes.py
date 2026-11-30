@@ -1,3 +1,8 @@
+from datetime import date, timedelta
+
+from app.statistics.services import StatisticsService
+
+
 def test_informations_page_renders(database, client):
     response = client.get("/informations")
 
@@ -113,3 +118,32 @@ def test_statistics_page_redirects_when_dashboard_fails(
 
     assert response.status_code == 302
     assert response.headers["Location"].endswith("/transactions/")
+
+
+def test_statistics_dashboard_excludes_future_transactions(
+    app,
+    create_user,
+    create_transaction,
+):
+    user = create_user()
+    today = date.today()
+    create_transaction(
+        user=user,
+        title="Receita atual",
+        amount="30",
+        transaction_type="income",
+        transaction_date=today,
+    )
+    create_transaction(
+        user=user,
+        title="Receita futura",
+        amount="900",
+        transaction_type="income",
+        transaction_date=today + timedelta(days=1),
+    )
+
+    with app.app_context():
+        dashboard = StatisticsService.dashboard(user.id, today=today)
+
+    assert dashboard["receitas"] == 30
+    assert dashboard["total"] == 30

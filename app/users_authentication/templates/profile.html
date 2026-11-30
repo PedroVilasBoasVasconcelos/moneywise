@@ -7,13 +7,14 @@
   <title>Perfil</title>
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   <link rel="stylesheet" href="{{ url_for('users.static', filename='css/profile.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('home.static', filename='css/app-theme.css') }}" />
+  <script src="{{ url_for('home.static', filename='js/theme.js') }}"></script>
   <script src="{{ url_for('users.static', filename='js/profile.js') }}"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
     rel="stylesheet" />
 </head>
 
-<body>
+<body class="profile-page">
   <div class="container">
     <div class="sidebar">
       <div class="menu-topo">
@@ -26,9 +27,12 @@
             <i class="bi bi-bar-chart"></i>
             <a href="{{ url_for('statistics.statistics_page') }}">Estatísticas</a>
           </li>
-          <li class="settings-option-content">
-            <i class="bi bi-gear"></i>
-            <a href="#">Ajustes</a>
+          <li class="categories-option-content">
+            <i class="bi bi-tags"></i>
+            <a href="{{ url_for('transactions.categories_page') }}">Categorias</a>
+          </li>
+          <li class="appearance-option-content">
+            <button class="theme-toggle theme-toggle-menu" type="button" data-theme-toggle></button>
           </li>
         </ul>
       </div>
@@ -49,11 +53,47 @@
     </div>
 
     <div class="content">
-      <div class="profile-pic">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      {% if category in ['success', 'error'] %}
+      <div class="profile-flash flash-{{ category }}" role="status">{{ message }}</div>
+      {% endif %}
+      {% endfor %}
+      {% endwith %}
+
+      <section class="profile-card">
+      <div class="profile-avatar-section">
+        <div class="profile-pic" id="profile-avatar-preview">
         {% if user.avatar %}
-        <img src="{{ user.avatar }}" alt="Avatar" />
+          {% if user.avatar.startswith('avatars/') %}
+          <img id="avatar-image" src="{{ url_for('users.profile_avatar_image') }}" alt="Foto de perfil" />
+          {% else %}
+          <img id="avatar-image" src="{{ user.avatar }}" alt="Foto de perfil" />
+          {% endif %}
         {% else %}
-        <i class="bi bi-person-circle" style="font-size: 5rem;"></i>
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
+        {% endif %}
+        </div>
+
+        <form class="avatar-upload-form" method="POST" enctype="multipart/form-data"
+          action="{{ url_for('users.upload_profile_avatar') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input type="file" id="avatar-file" name="avatar" accept="image/png,image/jpeg,image/webp" />
+          <label for="avatar-file" class="avatar-select-btn">
+            <i class="bi bi-camera" aria-hidden="true"></i>
+            <span>Escolher foto</span>
+          </label>
+          <p class="avatar-hint">JPG, PNG ou WEBP, até 5 MB</p>
+          <button type="submit" class="avatar-save-btn" id="avatar-save-btn" disabled>
+            Salvar foto
+          </button>
+        </form>
+
+        {% if user.avatar %}
+        <form method="POST" action="{{ url_for('users.remove_profile_avatar') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="avatar-remove-btn">Remover foto</button>
+        </form>
         {% endif %}
       </div>
 
@@ -74,6 +114,7 @@
         <label>Data de Nascimento</label>
         <input type="text" value="{{ user.birthday.strftime('%d/%m/%Y') }}" disabled />
       </div>
+      </section>
     </div>
   </div>
 

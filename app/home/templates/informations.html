@@ -7,28 +7,50 @@
   <title>Informações - MoneyWise</title>
   <link rel="stylesheet" href="{{ url_for('home.static', filename='css/informations.css') }}" />
   <link rel="stylesheet" href="{{ url_for('home.static', filename='css/navbar.css') }}" />
-  <link href="https://fonts.googleapis.com/css2?family=Jomhuria&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('home.static', filename='css/app-theme.css') }}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+  <script src="{{ url_for('home.static', filename='js/theme.js') }}"></script>
 </head>
 
-<body>
+<body class="info-page">
 
   {% include 'navbar.html' %}
 
   <main>
     <div id="text-container">
-      <h1>Sobre</h1>
+      <span class="hero-eyebrow">SOBRE O MONEYWISE</span>
+      <h1>Mais clareza.<br /><span>Menos preocupação.</span></h1>
       <p>
-        O MoneyWise é uma plataforma inovadora projetada para ajudar você a
-        gerenciar suas finanças de maneira simples e inteligente. Nosso
-        objetivo é transformar a forma como você lida com seu dinheiro,
-        proporcionando ferramentas eficazes para controle de gastos,
-        planejamento financeiro e alcance de metas.
+        Reúna suas receitas e despesas, acompanhe para onde seu dinheiro vai e
+        transforme seus objetivos em passos concretos. Cuide do presente e
+        planeje o próximo passo com clareza e no seu ritmo.
       </p>
+      <div class="info-highlights" aria-label="Recursos do MoneyWise">
+        <span><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Receitas e despesas</span>
+        <span><i class="bi bi-tags" aria-hidden="true"></i> Categorias personalizadas</span>
+        <span><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Estatísticas claras</span>
+      </div>
+      <a class="info-cta" href="{{ url_for('users.signup_page') }}">
+        Começar agora
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
     </div>
 
     <div id="img-container">
-      <img src="{{ url_for('home.static', filename='images/info_image.png') }}" alt="Imagem de informações" />
+      <img
+        src="{{ url_for('home.static', filename='images/information-goals.svg') }}"
+        data-theme-image-dark="{{ url_for('home.static', filename='images/information-goals.svg') }}"
+        data-theme-image-light="{{ url_for('home.static', filename='images/information-goals-light.svg') }}"
+        alt="Ilustração de metas financeiras e evolução do saldo"
+      />
+      <div class="info-floating-note info-floating-note-top" aria-hidden="true">
+        <span class="hero-note-icon"><i class="bi bi-bullseye"></i></span>
+        <span><strong>Metas em foco</strong><small>um passo de cada vez</small></span>
+      </div>
+      <div class="info-floating-note info-floating-note-bottom" aria-hidden="true">
+        <span class="hero-note-icon"><i class="bi bi-graph-up-arrow"></i></span>
+        <span><strong>Mais clareza</strong><small>no seu dia a dia</small></span>
+      </div>
     </div>
   </main>
 </body>

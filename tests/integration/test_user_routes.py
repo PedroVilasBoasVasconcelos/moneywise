@@ -1,4 +1,9 @@
+from io import BytesIO
+
+from PIL import Image
+
 from app.extensions import db
+from app.transactions.models import Category
 from app.users_authentication.models import User
 
 
@@ -31,6 +36,10 @@ def test_signup_creates_user_and_redirects(database, app, client):
     assert response.status_code == 302
     assert response.headers["Location"].endswith("/signin")
     assert created is not None
+    with app.app_context():
+        categories = Category.query.filter_by(user_id=created.id).all()
+    assert any(category.name == "Moradia" for category in categories)
+    assert any(category.name == "Salário" for category in categories)
 
 
 def test_signup_duplicate_email_does_not_create_second_user(
@@ -74,6 +83,33 @@ def test_signin_sets_access_cookie_and_redirects(database, client, create_user):
     assert "access_token_cookie=" in response.headers.get("Set-Cookie", "")
 
 
+def test_signin_accepts_valid_credentials_with_a_stale_access_cookie(
+    app,
+    database,
+    client,
+    create_user,
+):
+    create_user(email="stale-cookie@example.com", password="Password123!")
+    client.set_cookie(
+        app.config["JWT_ACCESS_COOKIE_NAME"],
+        "invalid.stale.token",
+        domain="localhost.localdomain",
+    )
+
+    response = client.post(
+        "/signin",
+        data={
+            "email": "stale-cookie@example.com",
+            "password": "Password123!",
+        },
+        follow_redirects=False,
+    )
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/transactions/")
+    assert "access_token_cookie=" in response.headers.get("Set-Cookie", "")
+
+
 def test_signin_invalid_credentials_returns_200(database, client):
     response = client.post(
         "/signin",
@@ -100,6 +136,110 @@ def test_profile_requires_authentication(database, client):
     assert response.status_code == 302
     assert response.headers["Location"].endswith("/signin")
 
+
+def test_profile_avatar_upload_normalizes_and_serves_image(
+    database,
+    app,
+    authenticated_client,
+    tmp_path,
+):
+    client, user = authenticated_client()
+    app.config["AVATAR_UPLOAD_FOLDER"] = str(tmp_path)
+    image = BytesIO()
+    Image.new("RGB", (900, 600), color=(40, 100, 180)).save(image, format="JPEG")
+    image.seek(0)
+
+    response = client.post(
+        "/profile/avatar",
+        data={"avatar": (image, "profile.jpg", "image/jpeg")},
+        content_type="multipart/form-data",
+        follow_redirects=False,
+    )
+
+    with app.app_context():
+        updated = db.session.get(User, user.id)
+        avatar_path = updated.avatar
+    assert response.status_code == 302
+    assert avatar_path.startswith("avatars/")
+    saved_file = tmp_path / avatar_path
+    with Image.open(saved_file) as saved_image:
+        assert saved_image.format == "PNG"
+        assert max(saved_image.size) <= 512
+    image_response = client.get("/profile/avatar/image")
+    assert image_response.status_code == 200
+    assert image_response.mimetype == "image/png"
+
+
+def test_profile_avatar_rejects_non_image_upload(
+    database,
+    app,
+    authenticated_client,
+    tmp_path,
+):
+    client, user = authenticated_client()
+    app.config["AVATAR_UPLOAD_FOLDER"] = str(tmp_path)
+
+    response = client.post(
+        "/profile/avatar",
+        data={"avatar": (BytesIO(b"not an image"), "fake.png", "image/png")},
+        content_type="multipart/form-data",
+        follow_redirects=False,
+    )
+
+    with app.app_context():
+        unchanged = db.session.get(User, user.id)
+    assert response.status_code == 302
+    assert unchanged.avatar is None
+
+
+def test_profile_avatar_rejects_oversized_upload(
+    database,
+    app,
+    authenticated_client,
+    tmp_path,
+):
+    client, user = authenticated_client()
+    app.config["AVATAR_UPLOAD_FOLDER"] = str(tmp_path)
+
+    response = client.post(
+        "/profile/avatar",
+        data={
+            "avatar": (
+                BytesIO(b"x" * (5 * 1024 * 1024 + 1)),
+                "large.png",
+                "image/png",
+            )
+        },
+        content_type="multipart/form-data",
+        follow_redirects=False,
+    )
+
+    with app.app_context():
+        unchanged = db.session.get(User, user.id)
+    assert response.status_code == 302
+    assert unchanged.avatar is None
+
+
+def test_profile_avatar_can_be_removed(
+    database,
+    app,
+    authenticated_client,
+    tmp_path,
+):
+    avatar_folder = tmp_path / "avatars"
+    avatar_folder.mkdir()
+    avatar_file = avatar_folder / "current.png"
+    avatar_file.write_bytes(b"avatar")
+    app.config["AVATAR_UPLOAD_FOLDER"] = str(tmp_path)
+    client, user = authenticated_client(avatar="avatars/current.png")
+
+    response = client.post("/profile/avatar/remove", follow_redirects=False)
+
+    with app.app_context():
+        updated = db.session.get(User, user.id)
+    assert response.status_code == 302
+    assert updated.avatar is None
+    assert not avatar_file.exists()
 
 def test_profile_update_returns_success_json(database, authenticated_client):
     client, _user = authenticated_client(email="before@example.com")

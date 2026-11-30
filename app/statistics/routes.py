@@ -2,6 +2,8 @@ from flask import Blueprint, current_app, flash, redirect, render_template, url_
 from flask_jwt_extended import get_jwt_identity
 
 from app.statistics.services import StatisticsService
+from app.transactions.category_service import CategoryService
+from app.transactions.recurrence_service import RecurringTransactionService
 from app.users_authentication.decorators import jwt_page_required
 
 
@@ -18,8 +20,17 @@ statistics = Blueprint(
 @jwt_page_required
 def statistics_page():
     try:
-        dashboard = StatisticsService.dashboard(get_jwt_identity())
-        return render_template("statistics.html", **dashboard)
+        user_id = get_jwt_identity()
+        RecurringTransactionService.generate_due(user_id)
+        categories = CategoryService.ensure_defaults(user_id)
+        dashboard = StatisticsService.dashboard(user_id)
+        return render_template(
+            "statistics.html",
+            **dashboard,
+            category_colors={
+                category.name: category.color for category in categories
+            },
+        )
     except Exception:
         current_app.logger.exception("Failed to load statistics")
         flash("Erro ao carregar estatísticas.", category="error")

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="620" viewBox="0 0 740 620" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="640" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202D53"/>
+      <stop offset="1" stop-color="#10172D"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="270" y1="180" x2="490" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE16A"/>
+      <stop offset="1" stop-color="#F4B93D"/>
+    </linearGradient>
+    <filter id="blur" x="30" y="38" width="680" height="570" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="shadow" x="93" y="72" width="570" height="490" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020513" flood-opacity=".4"/>
+    </filter>
+  </defs>
+  <ellipse cx="371" cy="324" rx="270" ry="225" fill="#6857E8" fill-opacity=".22" filter="url(#blur)"/>
+  <circle cx="583" cy="113" r="5" fill="#FFE16A"/>
+  <circle cx="118" cy="462" r="4" fill="#53D6A0"/>
+  <circle cx="629" cy="393" r="3" fill="#8B76FF"/>
+  <g filter="url(#shadow)">
+    <rect x="132" y="93" width="476" height="412" rx="27" fill="url(#bg)" stroke="#3B4970"/>
+    <text x="164" y="137" fill="#A7B3D2" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="1.6">SEUS PLANOS, PASSO A PASSO</text>
+    <text x="164" y="169" fill="#F6F7FF" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Metas que saem do papel</text>
+    <rect x="164" y="192" width="412" height="91" rx="17" fill="#1B2746" stroke="#344263"/>
+    <circle cx="207" cy="237" r="25" fill="#2C2947"/>
+    <path d="m196 237 8 8 15-17" stroke="#FFD84D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="248" y="224" fill="#F5F6FF" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Reserva de emergência</text>
+    <text x="248" y="246" fill="#A7B3D2" font-family="Inter,Arial,sans-serif" font-size="10">Continue no seu ritmo. Você está indo bem.</text>
+    <rect x="248" y="260" width="282" height="6" rx="3" fill="#344263"/>
+    <rect x="248" y="260" width="198" height="6" rx="3" fill="url(#lime)"/>
+    <text x="545" y="265" fill="#FFE16A" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700">70%</text>
+
+    <rect x="164" y="302" width="193" height="165" rx="17" fill="#1B2746" stroke="#344263"/>
+    <text x="184" y="330" fill="#A7B3D2" font-family="Inter,Arial,sans-serif" font-size="10">EVOLUÇÃO DO SALDO</text>
+    <text x="184" y="357" fill="#F5F6FF" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700">+ R$ 1.240</text>
+    <path d="M185 424C207 412 213 420 228 398s28 7 44-3 20-29 37-17 19-4 30-22" stroke="#8B76FF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M185 437H337M185 404H337M185 371H337" stroke="#344263" stroke-dasharray="3 5"/>
+    <circle cx="339" cy="356" r="4" fill="#FFE16A"/>
+
+    <rect x="373" y="302" width="203" height="165" rx="17" fill="#1B2746" stroke="#344263"/>
+    <text x="393" y="330" fill="#A7B3D2" font-family="Inter,Arial,sans-serif" font-size="10">PRÓXIMOS PASSOS</text>
+    <circle cx="407" cy="363" r="11" fill="#2C2947"/>
+    <path d="m402 363 4 4 7-8" stroke="#FFE16A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="427" y="366" fill="#E8EBF7" font-family="Inter,Arial,sans-serif" font-size="10">Revise seus gastos</text>
+    <circle cx="407" cy="399" r="11" fill="#1D3A3A"/>
+    <path d="m402 399 4 4 7-8" stroke="#53D6A0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="427" y="402" fill="#E8EBF7" font-family="Inter,Arial,sans-serif" font-size="10">Acompanhe suas metas</text>
+    <circle cx="407" cy="435" r="11" fill="#2B3352"/>
+    <circle cx="407" cy="435" r="4" fill="#8B76FF"/>
+    <text x="427" y="438" fill="#E8EBF7" font-family="Inter,Arial,sans-serif" font-size="10">Planeje o próximo mês</text>
+  </g>
+</svg>

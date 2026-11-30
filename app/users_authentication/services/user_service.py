@@ -4,8 +4,10 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.exceptions import AuthenticationError, NotFoundError, ValidationError
 from app.extensions import db
+from app.transactions.category_service import CategoryService
 from app.users_authentication.models import User
 from app.users_authentication.repositories import UserRepository
+from app.users_authentication.services.avatar_service import AvatarService
 
 
 class UserService:
@@ -34,6 +36,7 @@ class UserService:
             password=password,
             birthday=birthday,
         )
+        user.categories = CategoryService.defaults_for_user(user=user)
         try:
             return UserRepository.add(user)
         except SQLAlchemyError as exc:
@@ -84,8 +87,10 @@ class UserService:
         if not user.check_password(password):
             raise AuthenticationError("Senha incorreta. Conta nao foi excluida.")
 
+        avatar = getattr(user, "avatar", None)
         try:
             UserRepository.delete(user)
+            AvatarService.remove_managed_file(avatar)
         except SQLAlchemyError as exc:
             db.session.rollback()
             raise ValidationError("Erro ao excluir conta.") from exc

@@ -1,114 +1,194 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estatísticas</title>
+    <title>Estatísticas | MoneyWise</title>
     <link
       rel="stylesheet"
       href="{{ url_for('statistics.static', filename='css/statistics.css') }}"
     />
     <link
       rel="stylesheet"
+      href="{{ url_for('home.static', filename='css/app-theme.css') }}"
+    />
+    <script src="{{ url_for('home.static', filename='js/theme.js') }}"></script>
+    <link
+      rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Jomhuria&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="{{ url_for('statistics.static', filename='js/statistics.js') }}"></script>
   </head>
-  <body>
-    <div class="container">
-      <header>
+  <body class="statistics-page">
+    <main class="statistics-shell">
+      <header class="statistics-header">
         <div>
-          <a href="{{ url_for('transactions.transactions_page') }}"
-            ><i class="bi-arrow-left"></i
-          ></a>
-          <h1>
-            Estatísticas
-          </h1>
+          <p class="statistics-eyebrow">SEU DINHEIRO EM PERSPECTIVA</p>
+          <h1>Estatísticas</h1>
+          <p class="statistics-intro">
+            Acompanhe suas receitas, despesas e evolução nos últimos seis meses.
+          </p>
+        </div>
+        <div class="statistics-header-actions">
+          <button
+            class="statistics-theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Alternar modo claro e escuro"
+          >
+            <i class="bi bi-sun" aria-hidden="true"></i>
+            <span>Modo claro</span>
+          </button>
+          <a
+            class="statistics-back-link"
+            href="{{ url_for('transactions.transactions_page') }}"
+          >
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Voltar para transações
+          </a>
         </div>
       </header>
 
-      <section class="cards">
-        <div class="card green">
-          <div class="card-header">
-            <p>Receita dos últimos 6 meses</p>
-            <i class="bi bi-caret-up-square-fill"></i>
+      <section class="summary-grid" aria-label="Resumo dos últimos seis meses">
+        <article class="metric-card metric-income">
+          <div class="metric-heading">
+            <span>Receitas</span>
+            <i class="bi bi-arrow-down-left" aria-hidden="true"></i>
           </div>
-          <h1 id="receita-value">R$ {{ '{:.2f}'.format(receitas) }}</h1>
-        </div>
-
-        <div class="card red">
-          <div class="card-header">
-            <p>Despesas dos últimos 6 meses</p>
-            <i class="bi bi-caret-down-square-fill"></i>
+          <p id="receita-value">R$ {{ '{:.2f}'.format(receitas) }}</p>
+          <span class="metric-caption">Entradas registradas no período</span>
+        </article>
+        <article class="metric-card metric-expense">
+          <div class="metric-heading">
+            <span>Despesas</span>
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
           </div>
-          <h1 id="despesa-value">R$ {{ '{:.2f}'.format(despesas) }}</h1>
-        </div>
-
-        <div class="card blue">
-          <div class="card-header">
-            <p>Saldo nos últimos 6 meses</p>
-            <i class="bi bi-currency-dollar"></i>
+          <p id="despesa-value">R$ {{ '{:.2f}'.format(despesas) }}</p>
+          <span class="metric-caption">Saídas registradas no período</span>
+        </article>
+        <article class="metric-card metric-balance">
+          <div class="metric-heading">
+            <span>Saldo líquido</span>
+            <i class="bi bi-wallet2" aria-hidden="true"></i>
           </div>
-          <h1 id="total-value">R$ {{ '{:.2f}'.format(total) }}</h1>
-        </div>
+          <p id="total-value">R$ {{ '{:.2f}'.format(total) }}</p>
+          <span class="metric-caption">Receitas menos despesas</span>
+        </article>
       </section>
 
-      <section class="graficos-linha">
-        <div class="grafico">
-          <p class="titulo">Receitas por Categoria</p>
-          <div id="graficoReceitasCategoria"></div>
-        </div>
-        <div class="grafico">
-          <p class="titulo">Despesas por Categoria</p>
-          <div id="graficoDespesasCategoria"></div>
-        </div>
+      <section class="chart-grid category-charts" aria-label="Totais por categoria">
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h2>Receitas por categoria</h2>
+              <p>Como suas entradas se distribuem</p>
+            </div>
+            <span class="chart-icon income-icon" aria-hidden="true">
+              <i class="bi bi-pie-chart"></i>
+            </span>
+          </div>
+          <div class="donut-layout">
+            <div
+              id="graficoReceitasCategoria"
+              class="plot donut-plot"
+              role="img"
+              aria-label="Gráfico de receitas por categoria"
+            ></div>
+            <ul id="legendaReceitasCategoria" class="chart-legend"></ul>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h2>Despesas por categoria</h2>
+              <p>Veja onde está concentrado seu gasto</p>
+            </div>
+            <span class="chart-icon expense-icon" aria-hidden="true">
+              <i class="bi bi-pie-chart"></i>
+            </span>
+          </div>
+          <div class="donut-layout">
+            <div
+              id="graficoDespesasCategoria"
+              class="plot donut-plot"
+              role="img"
+              aria-label="Gráfico de despesas por categoria"
+            ></div>
+            <ul id="legendaDespesasCategoria" class="chart-legend"></ul>
+          </div>
+        </article>
       </section>
 
-      <section class="graficos-linha">
-        <div class="grafico">
-          <p class="titulo">Evolução do saldo nos últimos 6 meses</p>
-          <div id="graficoEvolucaoSaldo"></div>
-        </div>
+      <section class="chart-grid trend-charts" aria-label="Evolução mensal">
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h2>Receitas e despesas</h2>
+              <p>Comparativo mês a mês</p>
+            </div>
+            <span class="chart-icon" aria-hidden="true">
+              <i class="bi bi-bar-chart"></i>
+            </span>
+          </div>
+          <div
+            id="graficoComparativo"
+            class="plot trend-plot"
+            role="img"
+            aria-label="Comparativo mensal de receitas e despesas"
+          ></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h2>Evolução do saldo</h2>
+              <p>Resultado mensal depois das despesas</p>
+            </div>
+            <span class="chart-icon balance-icon" aria-hidden="true">
+              <i class="bi bi-graph-up"></i>
+            </span>
+          </div>
+          <div
+            id="graficoEvolucaoSaldo"
+            class="plot trend-plot"
+            role="img"
+            aria-label="Evolução mensal do saldo"
+          ></div>
+        </article>
       </section>
 
-      <section class="graficos-linha">
-        <div class="grafico">
-          <p class="titulo">Receitas × Despesas nos últimos 6 meses</p>
-          <div id="graficoComparativo"></div>
-        </div>
-        <div class="grafico">
-          <p class="titulo">Top 5 maiores despesas</p>
-          <div id="graficoTop5Despesas"></div>
-        </div>
+      <section class="chart-grid expense-charts" aria-label="Maiores despesas">
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h2>Maiores despesas</h2>
+              <p>As cinco transações de maior valor no período</p>
+            </div>
+            <span class="chart-icon expense-icon" aria-hidden="true">
+              <i class="bi bi-trophy"></i>
+            </span>
+          </div>
+          <div
+            id="graficoTop5Despesas"
+            class="plot top-expenses-plot"
+            role="img"
+            aria-label="Gráfico das cinco maiores despesas"
+          ></div>
+        </article>
       </section>
+    </main>
 
-      <!-- Nova seção de gráfico de linha despesa x receita x lucro -->
-      <section class="graficos-linha">
-        <div class="grafico">
-          <p class="titulo">Receitas, Despesas e Saldo</p>
-          <div id="graficoInvestimento"></div>
-        </div>
-      </section>
-    </div>
     <script>
       const receitasPorCategoria = {{ receitas_por_categoria|tojson }};
       const despesasPorCategoria = {{ despesas_por_categoria|tojson }};
-      const saldoEvolucao = {{ meses|tojson }}.map((mes, i) => [mes, {{ saldos_mensais|tojson }}[i]]);
-      const comparativoMensal = {{ meses|tojson }}.map((mes, i) => [
-        mes,
-        {{ receitas_mensais|tojson }}[i],
-        {{ despesas_mensais|tojson }}[i]
-      ]);
+      const meses = {{ meses|tojson }};
+      const receitasMensais = {{ receitas_mensais|tojson }};
+      const despesasMensais = {{ despesas_mensais|tojson }};
+      const saldosMensais = {{ saldos_mensais|tojson }};
       const top5Despesas = {{ top5Despesas|tojson }};
+      const categoryColors = {{ category_colors|tojson }};
     </script>
   </body>
 </html>

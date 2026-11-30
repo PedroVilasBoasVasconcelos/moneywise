@@ -45,15 +45,20 @@ class TransactionRepository:
         db.session.commit()
 
     @staticmethod
-    def list_recent_for_user(user_id: int | str, start_date) -> list[Transaction]:
+    def list_recent_for_user(
+        user_id: int | str,
+        start_date,
+        end_date=None,
+    ) -> list[Transaction]:
+        statement = select(Transaction).where(
+            Transaction.user_id == int(user_id),
+            Transaction.transaction_date >= start_date,
+        )
+        if end_date is not None:
+            statement = statement.where(Transaction.transaction_date <= end_date)
         return list(
             db.session.execute(
-                select(Transaction)
-                .where(
-                    Transaction.user_id == int(user_id),
-                    Transaction.transaction_date >= start_date,
-                )
-                .order_by(Transaction.transaction_date.asc())
+                statement.order_by(Transaction.transaction_date.asc())
             ).scalars()
         )
 

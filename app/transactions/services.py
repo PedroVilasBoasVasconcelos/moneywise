@@ -5,18 +5,10 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.exceptions import NotFoundError, ValidationError
 from app.extensions import db
-from app.transactions.models import Transaction
+from app.transactions.category_service import CategoryService
+from app.transactions.models import RecurringTransaction, Transaction
 from app.transactions.repositories import TransactionRepository
 
-
-CATEGORY_COLORS = {
-    "Casa": "#F7B7B7",
-    "Viagem": "#B2D7F6",
-    "Entretenimento": "#F1D7A7",
-    "Estudos": "#B7D6B5",
-    "Saúde": "#F5D1D1",
-    "Mercado": "#D0E5D7",
-}
 
 FILTER_KEYS = [
     "search",
@@ -55,10 +47,31 @@ class TransactionService:
         return transaction.to_dict()
 
     @staticmethod
-    def create_transaction(form_data, user_id: int | str) -> Transaction:
+    def create_transaction(
+        form_data,
+        user_id: int | str,
+    ) -> Transaction | RecurringTransaction:
+        data = TransactionService._clean_form_data(form_data)
+        data["category"] = CategoryService.validate_for_transaction(
+            user_id,
+            data["category"],
+            data["transaction_type"],
+        )
+        if form_data.get("repeat_automatically") in {"on", "true", "True", "1"}:
+            from app.transactions.recurrence_service import (
+                RecurringTransactionService,
+            )
+
+            return RecurringTransactionService.create_schedule(
+                user_id,
+                data,
+                form_data.get("repeat_frequency", ""),
+                form_data.get("repeat_end_date"),
+            )
+
         transaction = Transaction(
             user_id=int(user_id),
-            **TransactionService._clean_form_data(form_data),
+            **data,
         )
         try:
             return TransactionRepository.create(transaction)
@@ -77,6 +90,11 @@ class TransactionService:
             raise NotFoundError("Transacao nao encontrada.")
 
         data = TransactionService._clean_form_data(form_data)
+        data["category"] = CategoryService.validate_for_transaction(
+            user_id,
+            data["category"],
+            data["transaction_type"],
+        )
         for key, value in data.items():
             setattr(transaction, key, value)
 

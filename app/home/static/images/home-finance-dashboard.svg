@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="650" viewBox="0 0 820 650" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="185" y1="110" x2="625" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1C294A"/>
+      <stop offset="1" stop-color="#10182E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="235" y1="210" x2="580" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD84D"/>
+      <stop offset="1" stop-color="#F4A93B"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="96" y1="60" x2="702" y2="566" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#765BFF" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#2B2C70" stop-opacity=".05"/>
+    </linearGradient>
+    <filter id="shadow" x="67" y="52" width="700" height="584" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="BackgroundImageFix" stdDeviation="20"/>
+      <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.01 0 0 0 0 0.02 0 0 0 0 0.08 0 0 0 0.42 0"/>
+      <feBlend in2="effect1_backgroundBlur" result="effect2_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect2_dropShadow" result="shape"/>
+    </filter>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" stroke="#7180B0" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <circle cx="414" cy="320" r="248" fill="url(#purple)" opacity=".55"/>
+  <circle cx="657" cy="122" r="4" fill="#FFD84D"/>
+  <circle cx="111" cy="478" r="5" fill="#8A79FF"/>
+  <circle cx="705" cy="440" r="3" fill="#53D6A0"/>
+  <rect x="91" y="75" width="635" height="510" rx="34" fill="url(#grid)" opacity=".65"/>
+  <g filter="url(#shadow)">
+    <rect x="149" y="89" width="538" height="458" rx="26" fill="url(#panel)" stroke="#38466C"/>
+    <path d="M149 151H687" stroke="#344263"/>
+    <rect x="174" y="111" width="22" height="22" rx="7" fill="#FFD84D"/>
+    <path d="M181 122h8m-4-4v8" stroke="#151D34" stroke-width="2" stroke-linecap="round"/>
+    <text x="206" y="127" fill="#F4F6FF" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">moneywise</text>
+    <text x="582" y="126" fill="#9DA9C8" font-family="Inter,Arial,sans-serif" font-size="10">VISÃO GERAL</text>
+
+    <text x="178" y="185" fill="#A4B0CE" font-family="Inter,Arial,sans-serif" font-size="12">SALDO TOTAL</text>
+    <text x="178" y="221" fill="#F7F8FF" font-family="Inter,Arial,sans-serif" font-size="29" font-weight="700">R$ 8.420,50</text>
+    <rect x="178" y="236" width="82" height="24" rx="12" fill="#173B3D"/>
+    <path d="m190 249 5-5 4 3 6-7" stroke="#53D6A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="211" y="252" fill="#65DDB0" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600">12,8% este mês</text>
+
+    <rect x="472" y="174" width="185" height="89" rx="17" fill="#192441" stroke="#303E60"/>
+    <text x="490" y="198" fill="#9DA9C8" font-family="Inter,Arial,sans-serif" font-size="10">META: RESERVA</text>
+    <text x="490" y="221" fill="#F4F6FF" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700">R$ 3.900</text>
+    <text x="611" y="221" fill="#B5BFDA" font-family="Inter,Arial,sans-serif" font-size="10">de R$ 5.000</text>
+    <rect x="490" y="233" width="148" height="7" rx="3.5" fill="#2B3859"/>
+    <rect x="490" y="233" width="116" height="7" rx="3.5" fill="url(#accent)"/>
+
+    <rect x="177" y="280" width="224" height="112" rx="17" fill="#192441" stroke="#303E60"/>
+    <text x="194" y="303" fill="#9DA9C8" font-family="Inter,Arial,sans-serif" font-size="10">RECEITAS</text>
+    <text x="194" y="330" fill="#F4F6FF" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700">R$ 5.850,00</text>
+    <rect x="194" y="349" width="5" height="24" rx="2.5" fill="#55D6A3"/>
+    <rect x="204" y="357" width="5" height="16" rx="2.5" fill="#55D6A3" opacity=".8"/>
+    <rect x="214" y="343" width="5" height="30" rx="2.5" fill="#55D6A3" opacity=".7"/>
+    <rect x="224" y="351" width="5" height="22" rx="2.5" fill="#55D6A3" opacity=".6"/>
+    <rect x="234" y="337" width="5" height="36" rx="2.5" fill="#55D6A3" opacity=".9"/>
+    <rect x="244" y="345" width="5" height="28" rx="2.5" fill="#55D6A3"/>
+    <text x="271" y="363" fill="#7E8BAE" font-family="Inter,Arial,sans-serif" font-size="9">últimos 6 meses</text>
+
+    <rect x="417" y="280" width="240" height="232" rx="17" fill="#192441" stroke="#303E60"/>
+    <text x="436" y="304" fill="#F4F6FF" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">Fluxo mensal</text>
+    <text x="436" y="323" fill="#8794B7" font-family="Inter,Arial,sans-serif" font-size="9">Receitas x despesas</text>
+    <path d="M437 465H637M437 425H637M437 385H637M437 345H637" stroke="#33405F" stroke-dasharray="3 5"/>
+    <path d="M447 432C470 418 479 393 500 401S532 430 552 386s31-11 45-27 21 5 38-23" stroke="#FFD84D" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M447 453C469 444 483 454 500 437s31 8 50-7 29 9 44-5 28 8 41-9" stroke="#8877FF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="635" cy="336" r="5" fill="#FFD84D" stroke="#192441" stroke-width="3"/>
+    <text x="438" y="490" fill="#8794B7" font-family="Inter,Arial,sans-serif" font-size="8">JAN</text>
+    <text x="487" y="490" fill="#8794B7" font-family="Inter,Arial,sans-serif" font-size="8">FEV</text>
+    <text x="536" y="490" fill="#8794B7" font-family="Inter,Arial,sans-serif" font-size="8">MAR</text>
+    <text x="585" y="490" fill="#8794B7" font-family="Inter,Arial,sans-serif" font-size="8">ABR</text>
+
+    <rect x="177" y="408" width="224" height="104" rx="17" fill="#192441" stroke="#303E60"/>
+    <text x="194" y="432" fill="#F4F6FF" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">Despesas por categoria</text>
+    <circle cx="226" cy="472" r="23" stroke="#2B3859" stroke-width="9"/>
+    <circle cx="226" cy="472" r="23" stroke="#FFD84D" stroke-width="9" stroke-dasharray="69 145" transform="rotate(-90 226 472)"/>
+    <circle cx="226" cy="472" r="23" stroke="#8877FF" stroke-width="9" stroke-dasharray="36 145" stroke-dashoffset="-73" transform="rotate(-90 226 472)"/>
+    <circle cx="226" cy="472" r="23" stroke="#53D6A0" stroke-width="9" stroke-dasharray="22 145" stroke-dashoffset="-114" transform="rotate(-90 226 472)"/>
+    <text x="265" y="461" fill="#C5CBE0" font-family="Inter,Arial,sans-serif" font-size="9">Casa</text>
+    <circle cx="257" cy="458" r="3" fill="#FFD84D"/>
+    <text x="265" y="477" fill="#C5CBE0" font-family="Inter,Arial,sans-serif" font-size="9">Mercado</text>
+    <circle cx="257" cy="474" r="3" fill="#8877FF"/>
+    <text x="265" y="493" fill="#C5CBE0" font-family="Inter,Arial,sans-serif" font-size="9">Outros</text>
+    <circle cx="257" cy="490" r="3" fill="#53D6A0"/>
+  </g>
+  <g transform="rotate(-5 662 316)">
+    <rect x="609" y="291" width="142" height="55" rx="15" fill="#F5C943"/>
+    <circle cx="630" cy="318" r="12" fill="#17203A" fill-opacity=".12"/>
+    <path d="m625 318 4 4 7-8" stroke="#17203A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="650" y="314" fill="#17203A" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600">META ALCANÇADA</text>
+    <text x="650" y="330" fill="#17203A" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">Viagem de férias</text>
+  </g>
+  <g transform="rotate(4 127 337)">
+    <rect x="66" y="312" width="135" height="55" rx="15" fill="#222E50" stroke="#394972"/>
+    <circle cx="88" cy="339" r="12" fill="#53D6A0" fill-opacity=".16"/>
+    <path d="M84 339h8m-4-4v8" stroke="#53D6A0" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="108" y="335" fill="#9DA9C8" font-family="Inter,Arial,sans-serif" font-size="9">NOVA RECEITA</text>
+    <text x="108" y="351" fill="#F4F6FF" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">+ R$ 850,00</text>
+  </g>
+</svg>

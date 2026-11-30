@@ -16,14 +16,13 @@
         <div>
           <label for="filter-category">Categoria:</label>
           <select name="filter-category" id="filter-category">
-            <option disabled selected value="">Selecione a Categoria</option>
-            <option value="">-</option>
-            <option value="Casa" {% if transactions_filters and transactions_filters['filter-category'] == 'Casa' %}selected{% endif %}>Casa</option>
-            <option value="Entretenimento" {% if transactions_filters and transactions_filters['filter-category'] == 'Entretenimento' %}selected{% endif %}>Entretenimento</option>
-            <option value="Estudos" {% if transactions_filters and transactions_filters['filter-category'] == 'Estudos' %}selected{% endif %}>Estudos</option>
-            <option value="Viagem" {% if transactions_filters and transactions_filters['filter-category'] == 'Viagem' %}selected{% endif %}>Viagem</option>
-            <option value="Saúde" {% if transactions_filters and transactions_filters['filter-category'] == 'Saúde' %}selected{% endif %}>Saúde</option>
-            <option value="Mercado" {% if transactions_filters and transactions_filters['filter-category'] == 'Mercado' %}selected{% endif %}>Mercado</option>
+            <option value="">Todas as categorias</option>
+            {% for category in categories %}
+            <option value="{{ category.name }}" data-category-type="{{ category.category_type }}"
+              {% if transactions_filters and transactions_filters['filter-category'] == category.name %}selected{% endif %}>
+              {{ category.name }}
+            </option>
+            {% endfor %}
           </select>
         </div>
       </div>

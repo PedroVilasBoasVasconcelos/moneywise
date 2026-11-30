@@ -20,8 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     inputs.forEach((input, index) => {
       input.value = originalValues[index];
       input.disabled = true;
-      input.style.backgroundColor = "#0F0F10";
-      input.style.color = "#FFFFFF";
+      input.style.backgroundColor = "#0c1429";
+      input.style.color = "#F4F6FF";
     });
 
     buttonWrapper.remove();
@@ -61,8 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     originalValues = Array.from(inputs).map((input) => input.value);
     inputs.forEach((input) => {
       input.disabled = false;
-      input.style.backgroundColor = "#D9D9D9";
-      input.style.color = "#000000";
+      input.style.backgroundColor = "#1a2442";
+      input.style.color = "#F4F6FF";
     });
 
     buttonWrapper = document.createElement("div");
@@ -79,6 +79,44 @@ document.addEventListener("DOMContentLoaded", () => {
   const flashMessage = document.querySelector(".flash-message");
   const deleteErrorMessage = document.querySelector("#delete-error-message");
   const passwordField = document.querySelector("#delete-account-confirm-form input[type='password']");
+
+  const avatarInput = document.getElementById("avatar-file");
+  const avatarPreview = document.getElementById("profile-avatar-preview");
+  const avatarSaveBtn = document.getElementById("avatar-save-btn");
+  let previewUrl = null;
+
+  if (avatarInput && avatarPreview && avatarSaveBtn) {
+    avatarInput.addEventListener("change", () => {
+      const file = avatarInput.files?.[0];
+      avatarSaveBtn.disabled = true;
+      if (!file) return;
+
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        alert("Selecione uma imagem JPG, PNG ou WEBP.");
+        avatarInput.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("A imagem deve ter no maximo 5 MB.");
+        avatarInput.value = "";
+        return;
+      }
+
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+
+      let image = avatarPreview.querySelector("img");
+      if (!image) {
+        image = document.createElement("img");
+        image.id = "avatar-image";
+        image.alt = "Pré-visualização da foto de perfil";
+        avatarPreview.replaceChildren(image);
+      }
+      image.src = previewUrl;
+      avatarSaveBtn.disabled = false;
+    });
+  }
 
   if (flashMessage) {
     deleteModal.style.display = "block";
