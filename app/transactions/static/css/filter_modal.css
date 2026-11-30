@@ -115,3 +115,34 @@ select:focus {
   background-color: #C3C3C3;
   color: #26262B;
 }
+
+@media (max-width: 700px) {
+  .modal-content {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    margin: 12px auto;
+    padding: 16px;
+  }
+
+  .filter-first-row,
+  .filter-third-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-second-row > div {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-first-row > *,
+  .filter-third-row > * {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .options-container {
+    flex-wrap: wrap;
+  }
+}

@@ -1,11 +1,13 @@
 body {
   background-color: #272827;
   color: white;
-  height: 100vh;
+  min-height: 100vh;
   margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
   font-family: "Josefin Sans", sans-serif;
 }
 
@@ -13,9 +15,11 @@ body {
   background: transparent;
   border-radius: 8px;
   text-align: center;
-  padding: 40px;
+  padding: clamp(20px, 6vw, 40px);
   max-width: 400px;
-  width: 100%;
+  width: min(100%, 400px);
+  box-sizing: border-box;
+  margin: 0;
 }
 
 .logo {
@@ -75,6 +79,8 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
 }
 

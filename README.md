@@ -75,6 +75,39 @@ Copy-Item .env.example .env
 
 Preencha no `.env` os valores locais de banco, secrets e variáveis de DevOps. O arquivo `.env` não deve ser commitado.
 
+### Execução local com Make
+
+Com Python, Node.js/npm e GNU Make instalados, prepare o `.env` como descrito acima e configure as variáveis e o acesso ao PostgreSQL. Para instalar as dependências e iniciar a aplicação:
+
+```bash
+make install
+make backend-dev
+```
+
+Ou use `make run` para instalar as dependências e iniciar a aplicação em seguida. O backend usa a virtualenv `.venv`; `frontend-install` instala as dependências do Playwright usadas pelos testes E2E. O frontend do projeto é servido pelo Flask, portanto não há um servidor frontend de desenvolvimento separado.
+
+Com a aplicação e a configuração de banco disponíveis, os principais comandos são:
+
+```bash
+make backend-migrate
+make backend-test
+make frontend-test
+```
+
+O teste E2E precisa da aplicação acessível em `http://localhost:3000` e do Chromium instalado. Use `make install-browsers` para instalar o navegador. `make check` executa os testes backend e E2E, então também requer a aplicação ativa.
+
+Para ver todos os alvos disponíveis:
+
+```bash
+make
+```
+
+Esse comando lista os alvos disponíveis.
+
+No Windows, se o executável Python não se chamar `python3`, informe-o ao Make, por exemplo: `make install PYTHON=python`.
+
+Para subir toda a stack definida no Docker Compose (aplicação, PostgreSQL, Jenkins, pgAdmin e Mailpit), use `make docker-up`; para pará-la, use `make docker-down`.
+
 Suba o ambiente:
 
 ```bash

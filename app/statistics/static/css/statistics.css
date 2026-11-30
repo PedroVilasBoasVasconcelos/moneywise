@@ -6,20 +6,21 @@ body {
 }
 
 .container {
-  padding: 20px;
+  box-sizing: border-box;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
 }
 
-/* Centraliza os cards */
 .cards {
-  display: flex;
-  justify-content: center; /* centraliza horizontalmente */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px;
   margin-bottom: 30px;
 }
 
-/* Card individual */
 .card {
-  width: 400px; /* largura fixa */
+  min-width: 0;
   padding: 20px;
   border-radius: 5px;
   color: #000;
@@ -67,7 +68,7 @@ body {
 }
 
 .card h1 {
-  font-size: 40px;
+  font-size: clamp(1.4rem, 3vw, 2.5rem);
   font-weight: normal;
   padding: 0;
   margin: 10px 0;
@@ -100,22 +101,40 @@ header h1 {
 
 /* Gráficos */
 .graficos-linha {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 20px;
   margin-bottom: 30px;
 }
 
 .grafico {
-  flex: 1;
-  min-width: 300px;
+  min-width: 0;
   background-color: #18181c;
-  padding: 20px;
+  padding: clamp(12px, 2vw, 20px);
   border-radius: 5px;
 }
 
 .grafico .titulo {
   margin-bottom: 10px;
-  font-size: 18px;
+  font-size: clamp(15px, 2vw, 18px);
   color: #ddd;
+}
+
+.grafico > div {
+  width: 100%;
+  min-height: 280px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
+  .card h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .grafico > div {
+    min-height: 240px;
+  }
 }

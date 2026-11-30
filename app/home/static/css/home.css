@@ -1,55 +1,51 @@
 body {
   margin: 0;
-  padding: 0;
-  background-color: #272827;
-  margin: 0;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: #272827;
 }
-
 
 main {
   display: flex;
+  flex: 1;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: auto;
-  height: auto;
-  margin: 50px;
-  position: fixed;
-  bottom: 0;
-  left: 0;
+  gap: clamp(24px, 5vw, 72px);
+  width: min(1280px, calc(100% - 48px));
+  margin: clamp(20px, 4vw, 50px) auto;
 }
 
 #text-container {
-  width: 30%;
-  margin: auto;
-  justify-content: center;
+  flex: 0 1 36%;
+  min-width: 0;
 }
 
 #text-container h1 {
+  margin: 0;
   color: #efa23b;
   font-family: "Jomhuria", sans-serif;
-  font-size: 128px;
+  font-size: clamp(4.5rem, 10vw, 8rem);
   font-weight: normal;
-  margin: 0;
-  line-height: 0.5;
+  line-height: 0.75;
 }
 
 #text-container p {
-  font-family: "Josefin Sans", sans-serif;
-  font-size: 28px;
   color: #dadae0;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.75rem);
   font-weight: lighter;
   font-style: italic;
+  line-height: 1.35;
 }
 
 #button-container button {
-  background: #7e9dca;
-  font-size: 30px;
+  padding: 10px 20px;
   border: none;
   border-radius: 5px;
+  background: #7e9dca;
+  font-size: clamp(1rem, 2vw, 1.875rem);
   cursor: pointer;
-  padding: 10px 20px;
 }
 
 #button-container button:hover {
@@ -57,19 +53,40 @@ main {
 }
 
 #button-container button a {
-  text-decoration: none;
   color: #dadae0;
   font-family: "Josefin Sans", sans-serif;
+  text-decoration: none;
 }
 
 #img-container {
-  width: 65%;
-  position: relative;
   display: flex;
-  justify-content: center;
+  flex: 1 1 0;
   align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
 #img-container img {
-  width: 100vh;
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: calc(100% - 32px);
+    margin: 24px auto;
+  }
+
+  #text-container h1 {
+    font-size: clamp(4rem, 16vw, 6rem);
+  }
+
+  #img-container img {
+    max-height: 48vh;
+  }
 }

@@ -1,11 +1,13 @@
 body {
+  box-sizing: border-box;
   margin: 0;
   background-color: #272827;
   font-family: "Josefin Sans", sans-serif;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
   color: #ffffff;
 } 
 
@@ -17,6 +19,7 @@ body {
 
 #caixa {
   display: flex;
+  min-width: 0;
   background-color: transparent;
   border-radius: 8px;
   overflow: hidden;
@@ -24,7 +27,8 @@ body {
 }
 
 #esquerda {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   background-color: #0f0f10;
   color: white;
   text-align: center;
@@ -51,13 +55,13 @@ body {
 #esquerda h2 {
   color: #efa23b;
   font-weight: 300;
-  font-size: 96px;
+  font-size: clamp(3.5rem, 8vw, 6rem);
   font-family: "Jomhuria", cursive;
 }
 
 #esquerda p {
   margin-top: 0rem;
-  font-size: 36px;
+  font-size: clamp(1.2rem, 3vw, 2.25rem);
   font-weight: 300;
   color: #fff;
   line-height: 1.4;
@@ -65,7 +69,8 @@ body {
 
 /* Lado direito */
 #direita {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   background-color: #1f1f23;
   padding: 2rem;
   color: white;
@@ -133,4 +138,66 @@ body {
   font-style: italic;
   margin-bottom: 6px;
   user-select: none;
+}
+
+@media (max-width: 700px) {
+  body {
+    align-items: flex-start;
+  }
+
+  #tela {
+    margin: auto;
+  }
+
+  #caixa {
+    flex-direction: column;
+  }
+
+  #esquerda {
+    flex-direction: row;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .logo {
+    width: 56px;
+    margin: 0;
+  }
+
+  #esquerda h2 {
+    margin: 0;
+    font-size: 3.5rem;
+  }
+
+  #esquerda p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  #direita {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 12px;
+  }
+
+  #esquerda {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  #esquerda h2 {
+    font-size: 2.8rem;
+  }
+
+  #esquerda p {
+    font-size: 0.85rem;
+  }
+
+  #direita {
+    padding: 18px;
+  }
 }

@@ -19,6 +19,7 @@ const layoutTemplate = {
   },
   margin: { l: 40, r: 40, t: 60, b: 40 },
 };
+const plotConfig = { responsive: true, displaylogo: false };
 
 // 🟡 Adiciona isso aqui no topo!
 const coresPorCategoria = {
@@ -54,7 +55,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
       },
     ],
-    { ...layoutTemplate }
+    { ...layoutTemplate },
+    plotConfig
   );
 
   // === 2. Gráfico de pizza - Despesas por categoria ===
@@ -80,7 +82,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
       },
     ],
-    { ...layoutTemplate }
+    { ...layoutTemplate },
+    plotConfig
   );
 
   // === 3. Gráfico de linha - Evolução do saldo ===
@@ -103,7 +106,8 @@ document.addEventListener("DOMContentLoaded", function () {
       ...layoutTemplate,
       xaxis: { ...layoutTemplate.xaxis, title: "Data" },
       yaxis: { ...layoutTemplate.yaxis, title: "Saldo (R$)" },
-    }
+    },
+    plotConfig
   );
 
   // === 4. Gráfico de barras - Comparativo receitas x despesas ===
@@ -140,7 +144,8 @@ document.addEventListener("DOMContentLoaded", function () {
       barmode: "group",
       xaxis: { ...layoutTemplate.xaxis, title: "Mês" },
       yaxis: { ...layoutTemplate.yaxis, title: "Valor (R$)" },
-    }
+    },
+    plotConfig
   );
 
   // === 4.1 Gráfico de linha - Receita, Despesa e Lucro ao longo do tempo ===
@@ -180,7 +185,8 @@ document.addEventListener("DOMContentLoaded", function () {
       ...layoutTemplate,
       xaxis: { ...layoutTemplate.xaxis, title: "Mês" },
       yaxis: { ...layoutTemplate.yaxis, title: "Valor (R$)" },
-    }
+    },
+    plotConfig
   );
 
   // === 5. Gráfico de barra horizontal - Top 5 maiores despesas ===
@@ -206,6 +212,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       ...layoutTemplate,
       xaxis: { ...layoutTemplate.xaxis, title: "Valor (R$)" },
-    }
+    },
+    plotConfig
   );
 });

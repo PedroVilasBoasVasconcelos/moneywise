@@ -7,30 +7,37 @@ body {
 }
 
 main {
-  margin: 90px 90px 0 90px;
+  width: min(1280px, calc(100% - 48px));
+  margin: clamp(20px, 4vw, 50px) auto;
 }
 
 #form-contact {
   display: flex;
-  gap: 60px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: clamp(24px, 5vw, 60px);
   width: 100%;
 }
 
-.form-container {
-  flex: 1;
+.form-container,
+.info-container {
+  flex: 1 1 360px;
+  min-width: 0;
 }
 
 .form-container h1 {
-  font-size: 128px;
+  font-size: clamp(4rem, 9vw, 8rem);
   color: #efa23b;
   font-family: "Jomhuria", sans-serif;
   font-weight: 300;
   margin-bottom: 10px;
+  line-height: 0.8;
 }
 
 form {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 form label {
@@ -39,10 +46,16 @@ form label {
 
 form input,
 form textarea {
+  box-sizing: border-box;
+  width: 100%;
   padding: 10px;
   font-size: 16px;
   border: none;
   border-radius: 8px;
+}
+
+form textarea {
+  resize: vertical;
 }
 
 #form-input button {
@@ -64,9 +77,8 @@ form textarea {
 }
 
 .info-container {
-  margin-top: 365px;
-  flex: 1;
-  font-size: 16px;
+  margin-top: clamp(36px, 8vw, 120px);
+  font-size: clamp(14px, 1.4vw, 16px);
   line-height: 1.6;
 }
 
@@ -75,12 +87,18 @@ form textarea {
 }
 
 @media (max-width: 900px) {
-  #form-contact {
-    flex-direction: column;
+  .info-container {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    width: calc(100% - 32px);
   }
 
   .form-container,
   .info-container {
-    width: 100%;
+    flex-basis: 100%;
   }
 }
